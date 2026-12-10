@@ -55,7 +55,7 @@ function UserManagement() {
         setEditingId(null);
       } else {
         const res = await createUser(formData);
-        setMessage(res.message || "User created successfully");
+        setMessage(res.data.message || "User created successfully");
       }
       setFormData(initialForm);
       await fetchUsers();
@@ -86,7 +86,7 @@ function UserManagement() {
     setError("");
     try {
       const res = await deleteUser(id);
-      setMessage(res.message || "User deleted successfully");
+      setMessage(res.data.message || "User deleted successfully");
       if (editingId === id) {
         handleCancelEdit();
       }
